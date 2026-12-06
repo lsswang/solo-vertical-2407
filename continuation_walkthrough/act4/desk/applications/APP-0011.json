@@ -1,0 +1,17 @@
+{
+  "schema": "hedgebook.continuation_application/v1",
+  "project_id": "P-RACE",
+  "lab_id": "LAB-YI",
+  "idempotency_key": "race-yi-5",
+  "status": "PENDING",
+  "blocked_reason": "QUOTA_ALREADY_SIGNED_OUT",
+  "blocked_by_claim": "CLM-0001",
+  "claim_id": null,
+  "received_at": "2026-12-06T13:59:21+00:00",
+  "resolved_at": "2026-12-06T13:59:21+00:00",
+  "note": "并发重复领 Y5",
+  "intake_arrangement": "每张申请先取得 APP 收件号；签出临界区裁定后转 GRANTED 工单或 PENDING 待办",
+  "application_id": "APP-0011",
+  "blocked_by_lab": "LAB-YI",
+  "pending_explanation": "同来源课题 P-RACE 的 1 份续算额度已被 CLM-0001（研究室 LAB-YI）签出；本申请登记为待办，可查询剩余份额（当前 0），或等待授权转交/归档台追加名额"
+}

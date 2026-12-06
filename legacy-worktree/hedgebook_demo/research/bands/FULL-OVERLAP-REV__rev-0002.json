@@ -1,0 +1,126 @@
+{
+  "schema": "hedgebook.band/v1",
+  "day_id": "FULL-OVERLAP-REV",
+  "day_name": "整日带·重叠端点·日后更正（0..8 拍，X 偶数拍，Y 不规则拍）",
+  "open_t": 0,
+  "close_t": 8,
+  "flags": [],
+  "note": "X 段边界 2/4/6 与 Y 段边界 4/6 多处重合：beat4、beat6 的跨合约相邻段正好接头（零长度，不计）；同拍内部另有正长度重叠六项。R2 为日后更正。",
+  "revision": 2,
+  "quotes": {
+    "X": [
+      {
+        "contract": "X",
+        "day": "FULL-OVERLAP-REV",
+        "t": 0,
+        "price": 100,
+        "rev": 1,
+        "seq": 1,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "FULL-OVERLAP-REV",
+        "t": 2,
+        "price": 102,
+        "rev": 1,
+        "seq": 2,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "FULL-OVERLAP-REV",
+        "t": 4,
+        "price": 101,
+        "rev": 1,
+        "seq": 3,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "FULL-OVERLAP-REV",
+        "t": 6,
+        "price": 103,
+        "rev": 1,
+        "seq": 4,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "FULL-OVERLAP-REV",
+        "t": 8,
+        "price": 102,
+        "rev": 1,
+        "seq": 5,
+        "note": "",
+        "valid": true
+      }
+    ],
+    "Y": [
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 0,
+        "price": 100,
+        "rev": 1,
+        "seq": 6,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 1,
+        "price": 101,
+        "rev": 1,
+        "seq": 7,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 3,
+        "price": 100,
+        "rev": 2,
+        "seq": 13,
+        "note": "日后更正：t=3 103->100",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 4,
+        "price": 102,
+        "rev": 1,
+        "seq": 10,
+        "note": "t=4 同刻修订末条（当期认可）",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 6,
+        "price": 105,
+        "rev": 1,
+        "seq": 11,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "FULL-OVERLAP-REV",
+        "t": 8,
+        "price": 101,
+        "rev": 2,
+        "seq": 14,
+        "note": "日后更正：t=8 103->101",
+        "valid": true
+      }
+    ]
+  }
+}

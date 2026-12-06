@@ -1,0 +1,197 @@
+{
+  "receipt_id": "RCPT-0005",
+  "order_id": "ORD-0005",
+  "created_at": "2026-12-06T13:52:01+00:00",
+  "seat_id": "fullday",
+  "seat_name": "整日带纸面套保席（研究人换带后的实盘演练席）",
+  "kind": "paper_hedge_fill_receipt",
+  "note": "日后更正 R2 新表：目标降至 171/31，按距离最优买回",
+  "research_ref": {
+    "source": "table",
+    "job_id": null,
+    "day_id": "FULL-OVERLAP-REV",
+    "day_name": "整日带·重叠端点·日后更正（0..8 拍，X 偶数拍，Y 不规则拍）",
+    "revision": 2,
+    "revision_label": "R2",
+    "table_path": "/workspace/hedgebook_demo/desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+    "table_relpath": "desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+    "table_sha256": "a13bf32a0e9e2abc78c5a18199f6afda8e158d00a6181aca51462fd381d1d793",
+    "co_movement": 9,
+    "y_ss": 31,
+    "denominator_zero": false,
+    "term_count": 6,
+    "square_item_count": 5,
+    "cited_at": "2026-12-06T13:52:01+00:00"
+  },
+  "target": {
+    "__fraction__": true,
+    "num": 171,
+    "den": 31,
+    "text": "171/31"
+  },
+  "target_text": "171/31",
+  "target_decimal": 5.516129032258065,
+  "x_exposure": 19,
+  "net_sold_before": 13,
+  "net_sold_after": 6,
+  "limits": {
+    "min_net_sold": -30,
+    "max_net_sold": 60
+  },
+  "status": "FILLED",
+  "side": "BUY",
+  "new_lots_q": -7,
+  "filled_lots": 7,
+  "objective": {
+    "abs_diff": {
+      "__fraction__": true,
+      "num": 15,
+      "den": 31,
+      "text": "15/31"
+    },
+    "abs_diff_text": "15/31",
+    "abs_diff_decimal": 0.483871,
+    "new_lots": 7,
+    "tied_candidates": 1,
+    "tie_break_min_new_lots": false,
+    "rule": "先最小化 |成交后净卖-目标|，再最小化 |新增成交手数|"
+  },
+  "tier_fills": [
+    {
+      "side": "BUY",
+      "level_index": 0,
+      "price": 106.0,
+      "available_lots_before": 3,
+      "filled_lots": 3,
+      "traded_amount": 318
+    },
+    {
+      "side": "BUY",
+      "level_index": 1,
+      "price": 106.5,
+      "available_lots_before": 5,
+      "filled_lots": 4,
+      "traded_amount": 426
+    }
+  ],
+  "total_traded_amount": 744,
+  "unfilled_target": {
+    "__fraction__": true,
+    "num": -15,
+    "den": 31,
+    "text": "-15/31"
+  },
+  "unfilled_target_text": "-15/31",
+  "unfilled_target_decimal": -0.483871,
+  "candidates": [
+    {
+      "q_new_lots": -8,
+      "net_sold_after": 5,
+      "abs_diff_text": "16/31",
+      "abs_diff_decimal": 0.516129,
+      "new_lots": 8
+    },
+    {
+      "q_new_lots": -7,
+      "net_sold_after": 6,
+      "abs_diff_text": "15/31",
+      "abs_diff_decimal": 0.483871,
+      "new_lots": 7
+    },
+    {
+      "q_new_lots": -6,
+      "net_sold_after": 7,
+      "abs_diff_text": "46/31",
+      "abs_diff_decimal": 1.483871,
+      "new_lots": 6
+    },
+    {
+      "q_new_lots": -5,
+      "net_sold_after": 8,
+      "abs_diff_text": "77/31",
+      "abs_diff_decimal": 2.483871,
+      "new_lots": 5
+    },
+    {
+      "q_new_lots": -4,
+      "net_sold_after": 9,
+      "abs_diff_text": "108/31",
+      "abs_diff_decimal": 3.483871,
+      "new_lots": 4
+    },
+    {
+      "q_new_lots": -3,
+      "net_sold_after": 10,
+      "abs_diff_text": "139/31",
+      "abs_diff_decimal": 4.483871,
+      "new_lots": 3
+    },
+    {
+      "q_new_lots": -2,
+      "net_sold_after": 11,
+      "abs_diff_text": "170/31",
+      "abs_diff_decimal": 5.483871,
+      "new_lots": 2
+    },
+    {
+      "q_new_lots": -1,
+      "net_sold_after": 12,
+      "abs_diff_text": "201/31",
+      "abs_diff_decimal": 6.483871,
+      "new_lots": 1
+    },
+    {
+      "q_new_lots": 0,
+      "net_sold_after": 13,
+      "abs_diff_text": "232/31",
+      "abs_diff_decimal": 7.483871,
+      "new_lots": 0
+    },
+    {
+      "q_new_lots": 1,
+      "net_sold_after": 14,
+      "abs_diff_text": "263/31",
+      "abs_diff_decimal": 8.483871,
+      "new_lots": 1
+    },
+    {
+      "q_new_lots": 2,
+      "net_sold_after": 15,
+      "abs_diff_text": "294/31",
+      "abs_diff_decimal": 9.483871,
+      "new_lots": 2
+    }
+  ],
+  "book_after": {
+    "bids": [
+      {
+        "price": 105.0,
+        "size": 0,
+        "seq": 1
+      },
+      {
+        "price": 104.5,
+        "size": 0,
+        "seq": 2
+      },
+      {
+        "price": 104.0,
+        "size": 2,
+        "seq": 3
+      }
+    ],
+    "asks": [
+      {
+        "price": 106.0,
+        "size": 0,
+        "seq": 1
+      },
+      {
+        "price": 106.5,
+        "size": 1,
+        "seq": 2
+      }
+    ]
+  },
+  "message": "目标净卖 171/31（E=19），当前净卖 13；选择新增 -7 手（BUY），成交后净卖 6，与目标绝对差 15/31。"
+}

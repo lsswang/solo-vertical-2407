@@ -1,0 +1,25 @@
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 1, "kind": "desk_initialized", "root": "/workspace/continuation_walkthrough/act4/desk"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 2, "kind": "lab_registered", "lab_id": "LAB-JIA", "name": "并发甲室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 3, "kind": "lab_registered", "lab_id": "LAB-YI", "name": "并发乙室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 4, "kind": "derived_record_created", "derived_id": "DER-0001", "day_id": "LESSON-4BEAT", "revision": 1, "origin_receipt": "RCPT-0001", "source_root": "/workspace/hedgebook_demo", "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588", "usage_receipts": ["RCPT-0001"]}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 5, "kind": "project_registered", "project_id": "P-RACE", "quota_total": 1, "allowed_labs": ["LAB-JIA", "LAB-YI"], "derived_id": "DER-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 6, "kind": "package_packed", "package_id": "PKG-ACT4-JIA", "out": "/workspace/continuation_walkthrough/act4/pkg/LAB-JIA", "intended_lab": "LAB-JIA", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 7, "kind": "package_packed", "package_id": "PKG-ACT4-YI", "out": "/workspace/continuation_walkthrough/act4/pkg/LAB-YI", "intended_lab": "LAB-YI", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 8, "kind": "derived_replayed", "derived_id": "DER-0001", "fingerprint": "8640d03a891b04b5", "bundle_root": "/workspace/continuation_walkthrough/act4/pkg/LAB-JIA", "target_revision": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 9, "kind": "derived_replayed", "derived_id": "DER-0001", "fingerprint": "8640d03a891b04b5", "bundle_root": "/workspace/continuation_walkthrough/act4/pkg/LAB-YI", "target_revision": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 10, "kind": "derived_usage_recorded", "usage_id": "USE-0001", "derived_id": "DER-0001", "lab_id": "LAB-JIA", "purpose": "settlement_verify", "mode": "replay_readonly", "claim_id": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 11, "kind": "derived_usage_recorded", "usage_id": "USE-0002", "derived_id": "DER-0001", "lab_id": "LAB-YI", "purpose": "settlement_verify", "mode": "replay_readonly", "claim_id": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 12, "kind": "continuation_right_signed_out", "claim_id": "CLM-0001", "project_id": "P-RACE", "lab_id": "LAB-YI", "application_id": "APP-0001", "remaining_after": 0}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 13, "kind": "continuation_application_pending", "application_id": "APP-0002", "project_id": "P-RACE", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 14, "kind": "continuation_application_pending", "application_id": "APP-0003", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 15, "kind": "continuation_application_pending", "application_id": "APP-0004", "project_id": "P-RACE", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 16, "kind": "continuation_application_pending", "application_id": "APP-0005", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 17, "kind": "continuation_application_pending", "application_id": "APP-0006", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 18, "kind": "continuation_application_pending", "application_id": "APP-0007", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 19, "kind": "continuation_application_pending", "application_id": "APP-0008", "project_id": "P-RACE", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 20, "kind": "continuation_application_pending", "application_id": "APP-0009", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 21, "kind": "continuation_application_pending", "application_id": "APP-0010", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 22, "kind": "continuation_application_pending", "application_id": "APP-0011", "project_id": "P-RACE", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 23, "kind": "continuation_application_pending", "application_id": "APP-0012", "project_id": "P-RACE", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 24, "kind": "continuation_application_pending", "application_id": "APP-0013", "project_id": "P-RACE", "lab_id": "LAB-JIA", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 25, "kind": "continuation_completed", "result_id": "CTN-0001", "claim_id": "CLM-0001", "project_id": "P-RACE", "lab_id": "LAB-YI", "bundle_receipt": "RCPT-0006", "filled_lots": 5, "remaining": 0}

@@ -1,0 +1,28 @@
+{
+  "seat_id": "continuation",
+  "name": "LAB-X 续算席（按包内原样本重放）",
+  "x_exposure": 6,
+  "net_sold": 6,
+  "limits": {
+    "min_net_sold": -20,
+    "max_net_sold": 50
+  },
+  "book": {
+    "bids": [
+      {
+        "price": 22.0,
+        "size": 0,
+        "seq": 1
+      },
+      {
+        "price": 21.5,
+        "size": 0,
+        "seq": 2
+      }
+    ],
+    "asks": []
+  },
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "updated_at": "2026-12-06T13:59:21+00:00",
+  "note": "教案初始：原净卖零，簿内共六手可吃。"
+}

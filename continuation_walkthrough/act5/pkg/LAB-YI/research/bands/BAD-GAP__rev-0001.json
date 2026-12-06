@@ -1,0 +1,88 @@
+{
+  "schema": "hedgebook.band/v1",
+  "day_id": "BAD-GAP",
+  "day_name": "反面日·被标断档",
+  "open_t": 0,
+  "close_t": 4,
+  "flags": [
+    "断档"
+  ],
+  "note": "行情带被研究席标记断档（中间有缺失区间）：禁止插值补价。",
+  "revision": 1,
+  "quotes": {
+    "X": [
+      {
+        "contract": "X",
+        "day": "BAD-GAP",
+        "t": 0,
+        "price": 10,
+        "rev": 1,
+        "seq": 1,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "BAD-GAP",
+        "t": 2,
+        "price": 12,
+        "rev": 1,
+        "seq": 2,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "BAD-GAP",
+        "t": 4,
+        "price": 11,
+        "rev": 1,
+        "seq": 3,
+        "note": "",
+        "valid": true
+      }
+    ],
+    "Y": [
+      {
+        "contract": "Y",
+        "day": "BAD-GAP",
+        "t": 0,
+        "price": 20,
+        "rev": 1,
+        "seq": 4,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "BAD-GAP",
+        "t": 1,
+        "price": 21,
+        "rev": 1,
+        "seq": 5,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "BAD-GAP",
+        "t": 3,
+        "price": 23,
+        "rev": 1,
+        "seq": 6,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "BAD-GAP",
+        "t": 4,
+        "price": 22,
+        "rev": 1,
+        "seq": 7,
+        "note": "",
+        "valid": true
+      }
+    ]
+  }
+}

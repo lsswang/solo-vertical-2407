@@ -1,0 +1,15 @@
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 1, "kind": "desk_initialized", "root": "/workspace/continuation_walkthrough/act3/desk"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 2, "kind": "lab_registered", "lab_id": "LAB-OK", "name": "对照研究室（新名额允许）", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 3, "kind": "lab_registered", "lab_id": "LAB-NO", "name": "受限研究室（仅禁止领新名额）", "allowed_new_quota": false}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 4, "kind": "lab_registered", "lab_id": "LAB-EXT", "name": "范围外研究室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 5, "kind": "derived_record_created", "derived_id": "DER-0001", "day_id": "LESSON-4BEAT", "revision": 1, "origin_receipt": "RCPT-0001", "source_root": "/workspace/hedgebook_demo", "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588", "usage_receipts": ["RCPT-0001"]}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 6, "kind": "project_registered", "project_id": "P-DENY", "quota_total": 1, "allowed_labs": ["LAB-OK", "LAB-NO"], "derived_id": "DER-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 7, "kind": "package_packed", "package_id": "PKG-ACT3-OK", "out": "/workspace/continuation_walkthrough/act3/pkg/LAB-OK", "intended_lab": "LAB-OK", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 8, "kind": "package_packed", "package_id": "PKG-ACT3-NO", "out": "/workspace/continuation_walkthrough/act3/pkg/LAB-NO", "intended_lab": "LAB-NO", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 9, "kind": "derived_replayed", "derived_id": "DER-0001", "fingerprint": "8640d03a891b04b5", "bundle_root": "/workspace/continuation_walkthrough/act3/pkg/LAB-NO", "target_revision": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 10, "kind": "derived_usage_recorded", "usage_id": "USE-0001", "derived_id": "DER-0001", "lab_id": "LAB-NO", "purpose": "settlement_verify", "mode": "replay_readonly", "claim_id": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 11, "kind": "continuation_application_rejected", "application_id": "APP-0001", "project_id": "P-DENY", "lab_id": "LAB-NO", "reason": "LAB_NEW_QUOTA_NOT_GRANTED"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 12, "kind": "continuation_application_rejected", "application_id": "APP-0002", "project_id": "P-DENY", "lab_id": "LAB-EXT", "reason": "LAB_OUT_OF_SCOPE"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 13, "kind": "derived_usage_recorded", "usage_id": "USE-0002", "derived_id": "DER-0001", "lab_id": "LAB-OK", "purpose": "continuation_input", "mode": "consume", "claim_id": null}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 14, "kind": "continuation_right_signed_out", "claim_id": "CLM-0001", "project_id": "P-DENY", "lab_id": "LAB-OK", "application_id": "APP-0003", "remaining_after": 0}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 15, "kind": "continuation_completed", "result_id": "CTN-0001", "claim_id": "CLM-0001", "project_id": "P-DENY", "lab_id": "LAB-OK", "bundle_receipt": "RCPT-0006", "filled_lots": 5, "remaining": 0}

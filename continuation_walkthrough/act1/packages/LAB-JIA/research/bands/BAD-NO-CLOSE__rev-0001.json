@@ -1,0 +1,66 @@
+{
+  "schema": "hedgebook.band/v1",
+  "day_id": "BAD-NO-CLOSE",
+  "day_name": "反面日·缺结尾（Y 与 X 均无收盘拍）",
+  "open_t": 0,
+  "close_t": 4,
+  "flags": [],
+  "note": "缺少结尾拍：系统不得补价。",
+  "revision": 1,
+  "quotes": {
+    "X": [
+      {
+        "contract": "X",
+        "day": "BAD-NO-CLOSE",
+        "t": 0,
+        "price": 10,
+        "rev": 1,
+        "seq": 1,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "BAD-NO-CLOSE",
+        "t": 2,
+        "price": 11,
+        "rev": 1,
+        "seq": 2,
+        "note": "",
+        "valid": true
+      }
+    ],
+    "Y": [
+      {
+        "contract": "Y",
+        "day": "BAD-NO-CLOSE",
+        "t": 0,
+        "price": 20,
+        "rev": 1,
+        "seq": 3,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "BAD-NO-CLOSE",
+        "t": 1,
+        "price": 21,
+        "rev": 1,
+        "seq": 4,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "BAD-NO-CLOSE",
+        "t": 3,
+        "price": 22,
+        "rev": 1,
+        "seq": 5,
+        "note": "",
+        "valid": true
+      }
+    ]
+  }
+}

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from datetime import datetime
 from fractions import Fraction
 from typing import Any
@@ -207,6 +208,15 @@ def build_research_ref(table: dict[str, Any], store: Store, table_path: str,
         digest = sha256_file(table_path) if os_path_exists(table_path) else None
     except Exception:
         digest = None
+    # 包内相对坐标：归档包整体迁移后，接收方凭 day/rev + 此相对路径即可重开随包表
+    table_relpath: str | None = None
+    if table_path:
+        try:
+            rel = os.path.relpath(os.path.abspath(table_path), store.root)
+            if rel != os.pardir and not rel.startswith(os.pardir + os.sep):
+                table_relpath = rel
+        except ValueError:
+            table_relpath = None
     return {
         "source": source,
         "job_id": job_id,
@@ -215,6 +225,7 @@ def build_research_ref(table: dict[str, Any], store: Store, table_path: str,
         "revision": table["revision"],
         "revision_label": table.get("revision_label", f"R{table['revision']}"),
         "table_path": table_path,
+        "table_relpath": table_relpath,
         "table_sha256": digest,
         "co_movement": table["co_movement"],
         "y_ss": table["y_ss"],

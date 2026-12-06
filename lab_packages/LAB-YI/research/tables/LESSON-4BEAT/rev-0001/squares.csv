@@ -1,0 +1,4 @@
+square_id,y_segment_id,interval,y_signed_delta,square
+Q-001,LESSON-4BEAT:r1:Y:S0,(0, 1],1,1
+Q-002,LESSON-4BEAT:r1:Y:S1,(1, 3],2,4
+Q-003,LESSON-4BEAT:r1:Y:S2,(3, 4],-1,1

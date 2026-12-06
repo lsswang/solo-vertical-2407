@@ -1,0 +1,10 @@
+{"ts": "2026-12-06T13:59:20+00:00", "seq": 1, "kind": "desk_initialized", "root": "/workspace/continuation_walkthrough/act2/desk"}
+{"ts": "2026-12-06T13:59:20+00:00", "seq": 2, "kind": "lab_registered", "lab_id": "LAB-X", "name": "跨版本演练研究室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:20+00:00", "seq": 3, "kind": "derived_record_created", "derived_id": "DER-0001", "day_id": "LESSON-4BEAT", "revision": 1, "origin_receipt": "RCPT-0001", "source_root": "/workspace/hedgebook_demo", "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588", "usage_receipts": ["RCPT-0001"]}
+{"ts": "2026-12-06T13:59:20+00:00", "seq": 4, "kind": "project_registered", "project_id": "P-XV-R1", "quota_total": 1, "allowed_labs": ["LAB-X"], "derived_id": "DER-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 5, "kind": "package_packed", "package_id": "PKG-ACT2", "out": "/workspace/continuation_walkthrough/act2/pkg/LAB-X", "intended_lab": "LAB-X", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 6, "kind": "continuation_right_signed_out", "claim_id": "CLM-0001", "project_id": "P-XV-R1", "lab_id": "LAB-X", "application_id": "APP-0001", "remaining_after": 0}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 7, "kind": "derived_record_created", "derived_id": "DER-0002", "day_id": "LESSON-4BEAT", "revision": 2, "origin_receipt": "RCPT-0002", "source_root": "/workspace/hedgebook_demo", "sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4", "usage_receipts": ["RCPT-0002", "RCPT-0003"]}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 8, "kind": "project_registered", "project_id": "P-XV-R2", "quota_total": 1, "allowed_labs": ["LAB-X"], "derived_id": "DER-0002"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 9, "kind": "continuation_right_signed_out", "claim_id": "CLM-0002", "project_id": "P-XV-R2", "lab_id": "LAB-X", "application_id": "APP-0002", "remaining_after": 0}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 10, "kind": "continuation_completed", "result_id": "CTN-0001", "claim_id": "CLM-0002", "project_id": "P-XV-R2", "lab_id": "LAB-X", "bundle_receipt": "RCPT-0006", "filled_lots": 6, "remaining": 0}

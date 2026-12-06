@@ -1,0 +1,11 @@
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 1, "kind": "desk_initialized", "root": "/workspace/continuation_walkthrough/act5/desk"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 2, "kind": "lab_registered", "lab_id": "LAB-JIA", "name": "经确认的集中发包研究室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 3, "kind": "lab_registered", "lab_id": "LAB-YI", "name": "等待授权转交的研究室", "allowed_new_quota": true}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 4, "kind": "derived_record_created", "derived_id": "DER-0001", "day_id": "LESSON-4BEAT", "revision": 1, "origin_receipt": "RCPT-0001", "source_root": "/workspace/hedgebook_demo", "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588", "usage_receipts": ["RCPT-0001"]}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 5, "kind": "project_registered", "project_id": "P-TR", "quota_total": 1, "allowed_labs": ["LAB-JIA", "LAB-YI"], "derived_id": "DER-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 6, "kind": "package_packed", "package_id": "PKG-ACT5-JIA", "out": "/workspace/continuation_walkthrough/act5/pkg/LAB-JIA", "intended_lab": "LAB-JIA", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 7, "kind": "package_packed", "package_id": "PKG-ACT5-YI", "out": "/workspace/continuation_walkthrough/act5/pkg/LAB-YI", "intended_lab": "LAB-YI", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 8, "kind": "continuation_right_signed_out", "claim_id": "CLM-0001", "project_id": "P-TR", "lab_id": "LAB-JIA", "application_id": "APP-0001", "remaining_after": 0}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 9, "kind": "derived_usage_recorded", "usage_id": "USE-0001", "derived_id": "DER-0001", "lab_id": "LAB-JIA", "purpose": "central_distribution", "mode": "distribute", "claim_id": "CLM-0001"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 10, "kind": "authorization_transferred", "transfer_id": "TRF-0001", "claim_id": "CLM-0001", "project_id": "P-TR", "from_lab": "LAB-JIA", "to_lab": "LAB-YI"}
+{"ts": "2026-12-06T13:59:21+00:00", "seq": 11, "kind": "continuation_completed", "result_id": "CTN-0001", "claim_id": "CLM-0001", "project_id": "P-TR", "lab_id": "LAB-YI", "bundle_receipt": "RCPT-0006", "filled_lots": 5, "remaining": 0}

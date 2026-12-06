@@ -1,0 +1,153 @@
+{
+  "receipt_id": "RCPT-0006",
+  "order_id": "ORD-0006",
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "seat_id": "continuation",
+  "seat_name": "LAB-YI 续算席（按包内原样本重放）",
+  "kind": "paper_hedge_fill_receipt",
+  "note": "幕4：并发胜出研究室完成一次续算",
+  "research_ref": {
+    "source": "table",
+    "job_id": null,
+    "day_id": "LESSON-4BEAT",
+    "day_name": "四拍教案（X@0,2,4=10,12,11；Y@0,1,3,4=20,21,23,22）",
+    "revision": 1,
+    "revision_label": "R1",
+    "table_path": "/workspace/continuation_walkthrough/act4/pkg/LAB-YI/desktop/LESSON-4BEAT/rev-0001/table.json",
+    "table_relpath": "desktop/LESSON-4BEAT/rev-0001/table.json",
+    "table_sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+    "co_movement": 5,
+    "y_ss": 6,
+    "denominator_zero": false,
+    "term_count": 4,
+    "square_item_count": 3,
+    "cited_at": "2026-12-06T13:59:21+00:00"
+  },
+  "target": {
+    "__fraction__": true,
+    "num": 5,
+    "den": 1,
+    "text": "5"
+  },
+  "target_text": "5",
+  "target_decimal": 5.0,
+  "x_exposure": 6,
+  "net_sold_before": 0,
+  "net_sold_after": 5,
+  "limits": {
+    "min_net_sold": -20,
+    "max_net_sold": 50
+  },
+  "status": "FILLED",
+  "side": "SELL",
+  "new_lots_q": 5,
+  "filled_lots": 5,
+  "objective": {
+    "abs_diff": {
+      "__fraction__": true,
+      "num": 0,
+      "den": 1,
+      "text": "0"
+    },
+    "abs_diff_text": "0",
+    "abs_diff_decimal": 0.0,
+    "new_lots": 5,
+    "tied_candidates": 1,
+    "tie_break_min_new_lots": false,
+    "rule": "先最小化 |成交后净卖-目标|，再最小化 |新增成交手数|"
+  },
+  "tier_fills": [
+    {
+      "side": "SELL",
+      "level_index": 0,
+      "price": 22.0,
+      "available_lots_before": 3,
+      "filled_lots": 3,
+      "traded_amount": 66
+    },
+    {
+      "side": "SELL",
+      "level_index": 1,
+      "price": 21.5,
+      "available_lots_before": 3,
+      "filled_lots": 2,
+      "traded_amount": 43
+    }
+  ],
+  "total_traded_amount": 109,
+  "unfilled_target": {
+    "__fraction__": true,
+    "num": 0,
+    "den": 1,
+    "text": "0"
+  },
+  "unfilled_target_text": "0",
+  "unfilled_target_decimal": 0.0,
+  "candidates": [
+    {
+      "q_new_lots": 0,
+      "net_sold_after": 0,
+      "abs_diff_text": "5",
+      "abs_diff_decimal": 5.0,
+      "new_lots": 0
+    },
+    {
+      "q_new_lots": 1,
+      "net_sold_after": 1,
+      "abs_diff_text": "4",
+      "abs_diff_decimal": 4.0,
+      "new_lots": 1
+    },
+    {
+      "q_new_lots": 2,
+      "net_sold_after": 2,
+      "abs_diff_text": "3",
+      "abs_diff_decimal": 3.0,
+      "new_lots": 2
+    },
+    {
+      "q_new_lots": 3,
+      "net_sold_after": 3,
+      "abs_diff_text": "2",
+      "abs_diff_decimal": 2.0,
+      "new_lots": 3
+    },
+    {
+      "q_new_lots": 4,
+      "net_sold_after": 4,
+      "abs_diff_text": "1",
+      "abs_diff_decimal": 1.0,
+      "new_lots": 4
+    },
+    {
+      "q_new_lots": 5,
+      "net_sold_after": 5,
+      "abs_diff_text": "0",
+      "abs_diff_decimal": 0.0,
+      "new_lots": 5
+    },
+    {
+      "q_new_lots": 6,
+      "net_sold_after": 6,
+      "abs_diff_text": "1",
+      "abs_diff_decimal": 1.0,
+      "new_lots": 6
+    }
+  ],
+  "book_after": {
+    "bids": [
+      {
+        "price": 22.0,
+        "size": 0,
+        "seq": 1
+      },
+      {
+        "price": 21.5,
+        "size": 1,
+        "seq": 2
+      }
+    ],
+    "asks": []
+  },
+  "message": "目标净卖 5（E=6），当前净卖 0；选择新增 +5 手（SELL），成交后净卖 5，与目标绝对差 0。"
+}

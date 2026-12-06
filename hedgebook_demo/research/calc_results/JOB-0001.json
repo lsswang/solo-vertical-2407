@@ -1,13 +1,13 @@
 {
   "job_id": "JOB-0001",
-  "computed_at": "2026-12-02T07:58:26+00:00",
+  "computed_at": "2026-12-06T13:52:01+00:00",
   "table": {
     "schema": "hedgebook.research_table/v1",
     "day_id": "LESSON-4BEAT",
     "day_name": "四拍教案（X@0,2,4=10,12,11；Y@0,1,3,4=20,21,23,22）",
     "revision": 2,
     "revision_label": "R2",
-    "published_at": "2026-12-02T07:58:26+00:00",
+    "published_at": "2026-12-06T13:52:01+00:00",
     "handover": "archived_segment_table",
     "time_unit": "beat",
     "interval_convention": "(t_prev, t_cur]",

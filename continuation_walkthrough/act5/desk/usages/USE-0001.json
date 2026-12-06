@@ -1,0 +1,16 @@
+{
+  "schema": "hedgebook.derived_usage/v1",
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "derived_id": "DER-0001",
+  "subject_period": "LESSON-4BEAT R1",
+  "lab_id": "LAB-JIA",
+  "purpose": "central_distribution",
+  "mode": "distribute",
+  "status": "RECORDED",
+  "bundle_root": "/workspace/continuation_walkthrough/act5/pkg/LAB-JIA",
+  "claim_id": "CLM-0001",
+  "result_id": null,
+  "input_fingerprint": null,
+  "note": "甲室集中发包并记录两站使用方式",
+  "usage_id": "USE-0001"
+}

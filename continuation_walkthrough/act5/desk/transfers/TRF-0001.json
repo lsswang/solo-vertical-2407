@@ -1,0 +1,12 @@
+{
+  "schema": "hedgebook.authorization_transfer/v1",
+  "claim_id": "CLM-0001",
+  "project_id": "P-TR",
+  "from_lab": "LAB-JIA",
+  "to_lab": "LAB-YI",
+  "reason": "经教研处确认：甲室集中发包，续算权授权转交乙室执行",
+  "authorized_by": "archive_desk",
+  "status": "EXECUTED",
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "transfer_id": "TRF-0001"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "hedgebook.continuation_claim/v1",
+  "claim_id": "CLM-0001",
+  "project_id": "P-TR",
+  "lab_id": "LAB-YI",
+  "application_id": "APP-0001",
+  "idempotency_key": "act5-jia-right",
+  "status": "COMPLETED",
+  "quota_units": 1,
+  "signed_out_at": "2026-12-06T13:59:21+00:00",
+  "completed_at": "2026-12-06T13:59:21+00:00",
+  "result_id": "CTN-0001",
+  "transfer_id": "TRF-0001",
+  "last_error": null,
+  "history": [
+    {
+      "at": "2026-12-06T13:59:21+00:00",
+      "action": "signed_out",
+      "lab_id": "LAB-JIA",
+      "note": "甲室作为确认中枢签出唯一续算权，拟集中发包"
+    },
+    {
+      "at": "2026-12-06T13:59:21+00:00",
+      "action": "authorization_transferred",
+      "from_lab": "LAB-JIA",
+      "to_lab": "LAB-YI",
+      "transfer_id": "TRF-0001",
+      "reason": "经教研处确认：甲室集中发包，续算权授权转交乙室执行"
+    },
+    {
+      "at": "2026-12-06T13:59:21+00:00",
+      "action": "continuation_completed",
+      "result_id": "CTN-0001",
+      "bundle_receipt": "RCPT-0006"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "hedgebook.band/v1",
+  "day_id": "LESSON-4BEAT",
+  "day_name": "四拍教案（X@0,2,4=10,12,11；Y@0,1,3,4=20,21,23,22）",
+  "open_t": 0,
+  "close_t": 4,
+  "flags": [],
+  "note": "题面四拍教案；修订 R2 为 Y 中间两跳更正。",
+  "revision": 1,
+  "quotes": {
+    "X": [
+      {
+        "contract": "X",
+        "day": "LESSON-4BEAT",
+        "t": 0,
+        "price": 10,
+        "rev": 1,
+        "seq": 1,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "LESSON-4BEAT",
+        "t": 2,
+        "price": 12,
+        "rev": 1,
+        "seq": 2,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "X",
+        "day": "LESSON-4BEAT",
+        "t": 4,
+        "price": 11,
+        "rev": 1,
+        "seq": 3,
+        "note": "",
+        "valid": true
+      }
+    ],
+    "Y": [
+      {
+        "contract": "Y",
+        "day": "LESSON-4BEAT",
+        "t": 0,
+        "price": 20,
+        "rev": 1,
+        "seq": 4,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "LESSON-4BEAT",
+        "t": 1,
+        "price": 21,
+        "rev": 1,
+        "seq": 5,
+        "note": "",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "LESSON-4BEAT",
+        "t": 3,
+        "price": 23,
+        "rev": 1,
+        "seq": 6,
+        "note": "初版中间跳 +2",
+        "valid": true
+      },
+      {
+        "contract": "Y",
+        "day": "LESSON-4BEAT",
+        "t": 4,
+        "price": 22,
+        "rev": 1,
+        "seq": 7,
+        "note": "",
+        "valid": true
+      }
+    ]
+  }
+}

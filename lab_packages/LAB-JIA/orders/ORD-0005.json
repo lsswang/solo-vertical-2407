@@ -1,0 +1,41 @@
+{
+  "order_id": "ORD-0005",
+  "receipt_id": "RCPT-0005",
+  "created_at": "2026-12-06T13:52:01+00:00",
+  "seat_id": "fullday",
+  "seat_name": "整日带纸面套保席（研究人换带后的实盘演练席）",
+  "request": {
+    "day_id": "FULL-OVERLAP-REV",
+    "revision": 2,
+    "source": "table",
+    "exposure_used": 19,
+    "note": "日后更正 R2 新表：目标降至 171/31，按距离最优买回"
+  },
+  "status": "ISSUED",
+  "decision_summary": {
+    "status": "FILLED",
+    "side": "BUY",
+    "chosen_q": -7,
+    "filled_lots": 7,
+    "net_before": 13,
+    "net_after": 6,
+    "target_text": "171/31"
+  },
+  "research_ref": {
+    "source": "table",
+    "job_id": null,
+    "day_id": "FULL-OVERLAP-REV",
+    "day_name": "整日带·重叠端点·日后更正（0..8 拍，X 偶数拍，Y 不规则拍）",
+    "revision": 2,
+    "revision_label": "R2",
+    "table_path": "/workspace/hedgebook_demo/desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+    "table_relpath": "desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+    "table_sha256": "a13bf32a0e9e2abc78c5a18199f6afda8e158d00a6181aca51462fd381d1d793",
+    "co_movement": 9,
+    "y_ss": 31,
+    "denominator_zero": false,
+    "term_count": 6,
+    "square_item_count": 5,
+    "cited_at": "2026-12-06T13:52:01+00:00"
+  }
+}

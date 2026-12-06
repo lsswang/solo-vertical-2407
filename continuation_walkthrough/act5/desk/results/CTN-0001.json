@@ -1,0 +1,83 @@
+{
+  "schema": "hedgebook.continuation_result/v1",
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "claim_id": "CLM-0001",
+  "application_id": "APP-0001",
+  "project_id": "P-TR",
+  "lab_id": "LAB-YI",
+  "derived_id": "DER-0001",
+  "research_input_schema": "hedgebook.research_input/v1",
+  "input_fingerprint": "8640d03a891b04b536289cb1a0953f6ab252a5e7ac1c63054c8cf28b0fc52d05",
+  "bundle_root": "/workspace/continuation_walkthrough/act5/pkg/LAB-YI",
+  "bundle_receipt": {
+    "order_id": "ORD-0006",
+    "receipt_id": "RCPT-0006",
+    "receipt_relpath": "receipts/RCPT-0006.json",
+    "seat_id": "continuation"
+  },
+  "source": {
+    "day_id": "LESSON-4BEAT",
+    "revision": 1,
+    "table_sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+    "resolve_how": "relocated",
+    "sha_verified": true,
+    "origin_receipt_id": "RCPT-0001"
+  },
+  "sample_crosscheck": {
+    "band_present": true,
+    "c_match": true,
+    "s_match": true,
+    "products_match": true,
+    "band_c": 5,
+    "band_s": 6
+  },
+  "settlement": {
+    "status": "FILLED",
+    "side": "SELL",
+    "target_text": "5",
+    "x_exposure": 6,
+    "net_before": 0,
+    "net_after": 5,
+    "new_lots_q": 5,
+    "filled_lots": 5,
+    "total_traded_amount": 109,
+    "unfilled_target_text": "0",
+    "tier_fills": [
+      {
+        "side": "SELL",
+        "level_index": 0,
+        "price": 22.0,
+        "available_lots_before": 3,
+        "filled_lots": 3,
+        "traded_amount": 66
+      },
+      {
+        "side": "SELL",
+        "level_index": 1,
+        "price": 21.5,
+        "available_lots_before": 3,
+        "filled_lots": 2,
+        "traded_amount": 43
+      }
+    ],
+    "message": "目标净卖 5（E=6），当前净卖 0；选择新增 +5 手（SELL），成交后净卖 5，与目标绝对差 0。"
+  },
+  "retention": {
+    "obligation": "result_retention",
+    "immutable": true,
+    "retention_days": 365,
+    "require_lineage": true,
+    "storage": "归档台 results/CTN-*.json 与中签室包内 continuation_results/CTN-*.json"
+  },
+  "tracking_chain": {
+    "paper_receipt": "RCPT-0001",
+    "derived_id": "DER-0001",
+    "usage_id": "USE-0002",
+    "application_id": "APP-0001",
+    "claim_id": "CLM-0001",
+    "continuation_result": "CTN-0001",
+    "bundle_receipt": "RCPT-0006"
+  },
+  "note": "乙室凭授权转交使用本室包完成一次续算",
+  "result_id": "CTN-0001"
+}

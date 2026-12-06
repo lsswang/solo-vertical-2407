@@ -1,0 +1,6 @@
+{"receipt_id": "RCPT-0001", "order_id": "ORD-0001", "seat_id": "lesson", "side": "SELL", "filled_lots": 5, "net_sold_after": 5, "day_id": "LESSON-4BEAT", "revision": 1, "ts": "2026-12-06T13:52:00+00:00"}
+{"receipt_id": "RCPT-0002", "order_id": "ORD-0002", "seat_id": "lesson", "side": "SELL", "filled_lots": 1, "net_sold_after": 6, "day_id": "LESSON-4BEAT", "revision": 2, "ts": "2026-12-06T13:52:01+00:00"}
+{"receipt_id": "RCPT-0003", "order_id": "ORD-0003", "seat_id": "lesson", "side": "NONE", "filled_lots": 0, "net_sold_after": 6, "day_id": "LESSON-4BEAT", "revision": 2, "ts": "2026-12-06T13:52:01+00:00"}
+{"receipt_id": "RCPT-0004", "order_id": "ORD-0004", "seat_id": "fullday", "side": "SELL", "filled_lots": 13, "net_sold_after": 13, "day_id": "FULL-OVERLAP-REV", "revision": 1, "ts": "2026-12-06T13:52:01+00:00"}
+{"receipt_id": "RCPT-0005", "order_id": "ORD-0005", "seat_id": "fullday", "side": "BUY", "filled_lots": 7, "net_sold_after": 6, "day_id": "FULL-OVERLAP-REV", "revision": 2, "ts": "2026-12-06T13:52:01+00:00"}
+{"receipt_id": "RCPT-0006", "order_id": "ORD-0006", "seat_id": "continuation", "side": "SELL", "filled_lots": 5, "net_sold_after": 5, "day_id": "LESSON-4BEAT", "revision": 1, "ts": "2026-12-06T13:59:20+00:00"}

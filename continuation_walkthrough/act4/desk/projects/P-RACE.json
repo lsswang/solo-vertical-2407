@@ -1,0 +1,25 @@
+{
+  "schema": "hedgebook.continuation_project/v1",
+  "project_id": "P-RACE",
+  "title": "同时收件·唯一续算额度",
+  "status": "EXHAUSTED",
+  "quota_total": 1,
+  "quota_signed_out": 1,
+  "allowed_labs": [
+    "LAB-JIA",
+    "LAB-YI"
+  ],
+  "source": {},
+  "derived_id": "DER-0001",
+  "retention": {
+    "obligation": "result_retention",
+    "immutable": true,
+    "retention_days": 365,
+    "require_lineage": true,
+    "storage": "归档台 results/CTN-*.json 与中签室包内 continuation_results/CTN-*.json"
+  },
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "updated_at": "2026-12-06T13:59:21+00:00",
+  "note": "",
+  "last_claim_id": "CLM-0001"
+}

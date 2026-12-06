@@ -228,6 +228,71 @@ class Store:
             raise FileNotFoundError(f"未找到 {day_id} R{revision} 的归档对照表：{p}")
         return p
 
+    # ---------- 回单引用的可移植定位（归档包整体迁移不断链） ----------
+    def _research_ref_candidates(self, ref: dict[str, Any]) -> list[str]:
+        """按回单 research_ref 给出所有可能的随包产物位置（去重、保序）。"""
+        candidates: list[str] = []
+        rel = ref.get("table_relpath")
+        if rel:
+            candidates.append(os.path.join(self.root, str(rel)))
+        recorded = ref.get("table_path")
+        if recorded:
+            candidates.append(str(recorded))
+        day = ref.get("day_id")
+        rev = ref.get("revision")
+        if day and rev is not None:
+            try:
+                rev_i = int(rev)
+            except (TypeError, ValueError):
+                rev_i = None
+            if rev_i is not None:
+                candidates.append(os.path.join(self.desktop_table_dir(str(day), rev_i), "table.json"))
+                candidates.append(os.path.join(self.table_dir(str(day), rev_i), "table.json"))
+        if recorded:
+            # 现算委托的引用可能是 research/calc_results/JOB-xxxx.json 包装文件
+            candidates.append(os.path.join(self.calc_dir, os.path.basename(str(recorded))))
+        seen: set[str] = set()
+        out: list[str] = []
+        for p in candidates:
+            ap = os.path.abspath(p)
+            if ap not in seen:
+                seen.add(ap)
+                out.append(p)
+        return out
+
+    def resolve_research_artifact(self, ref: dict[str, Any]) -> tuple[str, str, bool]:
+        """找回单引用的随包研究产物（对照表 table.json 或 calc 包装）。
+
+        回单 ``research_ref.table_path`` 是签发当时的**绝对路径**；归档包被复制/移动
+        到别的目录或别的机器后，该绝对路径可能失效。本方法按
+        「记录绝对路径 → 包内 table_relpath → desktop/archive 标准坐标 → calc_results
+        同名包装」的顺序找回，并优先选择 sha256 与回单引用一致的候选，保证迁移后
+        audit/重放仍打开**同一版本**的表。
+
+        返回 ``(path, how, sha_verified)``；``how`` 为 ``recorded``（原记录路径命中）
+        或 ``relocated``（在本工作区骨架内重定位命中）。找不到时抛 ``FileNotFoundError``。
+        """
+        want_sha = ref.get("table_sha256")
+        recorded_abs = os.path.abspath(str(ref.get("table_path") or ""))
+        existing = [p for p in self._research_ref_candidates(ref) if os.path.exists(p)]
+
+        if want_sha:
+            for p in existing:
+                try:
+                    if sha256_file(p) == want_sha:
+                        how = "recorded" if os.path.abspath(p) == recorded_abs else "relocated"
+                        return p, how, True
+                except OSError:
+                    continue
+        for p in existing:
+            how = "recorded" if os.path.abspath(p) == recorded_abs else "relocated"
+            return p, how, False
+        raise FileNotFoundError(
+            f"回单引用的研究产物在工作区 {self.root} 内无法定位：记录路径={ref.get('table_path')}；"
+            f"day={ref.get('day_id')} rev={ref.get('revision')}；已尝试包内相对路径与 "
+            "desktop/research 标准版本坐标（归档包可能不完整或被截断）"
+        )
+
     def list_tables(self) -> list[dict[str, Any]]:
         out = []
         if not os.path.isdir(self.tables_dir):

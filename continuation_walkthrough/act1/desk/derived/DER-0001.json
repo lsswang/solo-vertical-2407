@@ -1,0 +1,54 @@
+{
+  "schema": "hedgebook.derived_record/v1",
+  "created_at": "2026-12-06T13:59:20+00:00",
+  "project_id": "PAPER-2407-A",
+  "subject": {
+    "kind": "used_hedge_period_version",
+    "day_id": "LESSON-4BEAT",
+    "revision": 1,
+    "revision_label": "R1",
+    "period": "LESSON-4BEAT R1",
+    "usage_receipt_ids": [
+      "RCPT-0001"
+    ],
+    "usage_evidence": [
+      {
+        "receipt_id": "RCPT-0001",
+        "order_id": "ORD-0001",
+        "seat_id": "lesson",
+        "status": "FILLED",
+        "side": "SELL",
+        "filled_lots": 5,
+        "table_sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588"
+      }
+    ]
+  },
+  "source_table": {
+    "source_root": "/workspace/hedgebook_demo",
+    "origin_receipt_id": "RCPT-0001",
+    "table_path": "/workspace/hedgebook_demo/desktop/LESSON-4BEAT/rev-0001/table.json",
+    "table_relpath": "desktop/LESSON-4BEAT/rev-0001/table.json",
+    "resolve_how": "recorded",
+    "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+    "receipt_ref_sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+    "sha_matches_origin_receipt": true,
+    "co_movement": 5,
+    "y_ss": 6,
+    "term_count": 4
+  },
+  "replay": {
+    "entrypoint": "hedgebook.archive_desk.ArchiveDesk.replay_derived",
+    "input_schema": "hedgebook.research_input/v1",
+    "method": "读取随包/原库中的原桌面 table.json（或 calc 包装内表）-> sha256 裁定为同一版本 -> 规范化为 ResearchInput；重放只搬运表内确定性口径，不插值、不补价、不臆造样本"
+  },
+  "version_lineage": {
+    "day_id": "LESSON-4BEAT",
+    "revisions_derived": [
+      1
+    ],
+    "same_day_derived_ids": []
+  },
+  "status": "READY",
+  "note": "幕1：同一张纸面回单 RCPT-0001 的已使用 R1 时段",
+  "derived_id": "DER-0001"
+}

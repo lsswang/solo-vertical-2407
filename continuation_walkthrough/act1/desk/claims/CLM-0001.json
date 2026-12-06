@@ -1,0 +1,29 @@
+{
+  "schema": "hedgebook.continuation_claim/v1",
+  "claim_id": "CLM-0001",
+  "project_id": "PAPER-2407-A",
+  "lab_id": "LAB-JIA",
+  "application_id": "APP-0001",
+  "idempotency_key": "act1-jia-right",
+  "status": "COMPLETED",
+  "quota_units": 1,
+  "signed_out_at": "2026-12-06T13:59:20+00:00",
+  "completed_at": "2026-12-06T13:59:20+00:00",
+  "result_id": "CTN-0001",
+  "transfer_id": null,
+  "last_error": null,
+  "history": [
+    {
+      "at": "2026-12-06T13:59:20+00:00",
+      "action": "signed_out",
+      "lab_id": "LAB-JIA",
+      "note": "正常例：甲室凭真实使用记录签出"
+    },
+    {
+      "at": "2026-12-06T13:59:20+00:00",
+      "action": "continuation_completed",
+      "result_id": "CTN-0001",
+      "bundle_receipt": "RCPT-0006"
+    }
+  ]
+}

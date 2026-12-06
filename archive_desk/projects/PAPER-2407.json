@@ -1,0 +1,33 @@
+{
+  "schema": "hedgebook.continuation_project/v1",
+  "project_id": "PAPER-2407",
+  "title": "同一张纸面回单的两室延续课题（默认归档台）",
+  "status": "EXHAUSTED",
+  "quota_total": 1,
+  "quota_signed_out": 1,
+  "allowed_labs": [
+    "LAB-JIA",
+    "LAB-YI"
+  ],
+  "source": {
+    "kind": "paper_receipt_bundle",
+    "source_root": "/workspace/hedgebook_demo",
+    "origin_receipt_id": "RCPT-0001",
+    "day_id": "LESSON-4BEAT",
+    "revision": 1,
+    "table_relpath": "desktop/LESSON-4BEAT/rev-0001/table.json",
+    "table_sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588"
+  },
+  "derived_id": "DER-0001",
+  "retention": {
+    "obligation": "result_retention",
+    "immutable": true,
+    "retention_days": 365,
+    "require_lineage": true,
+    "storage": "归档台 results/CTN-*.json 与中签室包内 continuation_results/CTN-*.json"
+  },
+  "created_at": "2026-12-06T14:00:56+00:00",
+  "updated_at": "2026-12-06T14:00:56+00:00",
+  "note": "",
+  "last_claim_id": "CLM-0001"
+}

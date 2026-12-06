@@ -6,9 +6,12 @@
 全程可逐项回溯到具体两段行情。
 
 - 语言/运行：Python 3.11（仅标准库，无需 pip 安装）
-- 一键复现：`bash /workspace/run_demo.sh`（先跑 18 项测试，再跑完整剧本，最后查回回单）
+- 一键复现：`bash /workspace/run_demo.sh`（先跑 32 项测试，再跑完整剧本，最后查回回单）
+- 两室续算任务：`bash /workspace/run_continuation.sh`（32 项测试 + 迁移复现 + 归档台五幕剧本 + 追踪）
 - 端到端剧本工作区：`/workspace/hedgebook_demo/`（每次 `demo` 默认重建）
+- 两室续算剧本工作区：`/workspace/continuation_walkthrough/`（`desk scenario` 默认重建，报告 `CONTINUATION_REPORT.md`）
 - 测试：`python3 -m unittest discover -s tests -v` 或 `python3 -m hedgebook.cli selftest`
+- 旧版本留存：起始快照的 git worktree 在 `/workspace/legacy-worktree/`（与主工作区同一提交 7a8bf39，只读旧版代码与旧 demo）
 
 ---
 
@@ -113,6 +116,35 @@ python3 -m hedgebook.cli audit  RCPT-0004 --root /workspace/hedgebook_demo
   DEMO_REPORT.md                剧本汇总报告（demo 生成）
 ```
 
+**迁移可移植性（D3_PORTABLE_TABLE 修复）**：回单 `research_ref.table_path` 仍保留签发时的
+绝对路径作轨迹，但新回单同时写 `table_relpath`（相对工作区根，如
+`desktop/LESSON-4BEAT/rev-0001/table.json`）。`Store.resolve_research_artifact` 与
+`audit` 按「记录绝对路径 → 包内相对路径 → desktop/research 标准版本坐标 → calc_results
+同名包装」找回随包表，并优先用回单内 sha256 裁定同一版本；归档包整体复制/移动/换机器后
+`audit RCPT-0001 --root <新包>` 仍能打开同版表并打印逐项溯源（旧格式回单同样适用）。
+复现脚本 `known_issues/transfer.py` 与 `tests/test_archive_desk.py` 中的强迁移用例锁定该行为。
+
+**归档台布局（两室续算子系统，见第 9 节）**：
+
+```
+<desk-root>/                    （默认 /workspace/archive_desk；剧本用 continuation_walkthrough/act*/desk）
+  desk_meta.json  events.jsonl
+  labs/<LAB>.json                研究室登记 + allowed_new_quota 新名额开关 + 课题范围
+  projects/<PROJECT>.json        同来源课题：已领名额 quota_total、已签出 quota_signed_out、
+                                 研究室范围 allowed_labs、结果保留义务 retention、来源/派生钉点
+  derived/DER-xxxx.json          为【已被回单使用的时段+版本】生成的可回查派生记录
+  usages/USE-xxxx.json           各室具名派生用途与使用方式（核结算/续算输入/回查/集中发包）
+  applications/APP-xxxx.json     同来源续算申请收件（RECEIVED→GRANTED/PENDING/REJECTED）
+  claims/CLM-xxxx.json          续算权签出工单（两室同项目只中一个；幂等键；状态 GRANTED→COMPLETED）
+  results/CTN-xxxx.json          续算结果（写一次；含 ResearchInput 指纹、包内回单、结算、保留义务）
+  transfers/TRF-xxxx.json        授权转交（集中发包模式）
+  locks/*.lock                   临界区 flock（配合进程内 RLock，串行化并发重复领）
+<package-root>/                  每间研究室一份的完整档包（pack 复制原库 + PACKAGE_MANIFEST.json）
+  PACKAGE_MANIFEST.json          全部关键文件 sha + 同版表清单（两份包同版表 sha 一致）
+  continuation_results/CTN-xxxx.json   中签室包内的续算结果副本
+  receipts/RCPT-xxxx.json        续算在本室包内新落的不可变回单（沿用主库引擎）
+```
+
 ## 6. CLI 手册（`python3 -m hedgebook.cli ...`）
 
 ```bash
@@ -149,6 +181,43 @@ python3 -m hedgebook.cli serve --root /workspace/hedgebook_demo --port 8765
 # 浏览器打开 http://127.0.0.1:8765 ：回单/对照表/席位/作业/事件，点击可看逐项 JSON 与溯源
 ```
 
+归档台 / 两室续算（第 9 节）命令组（`desk` 下为两级子命令，所有台账命令都带 `--root`）：
+
+```bash
+# 一键五幕剧本（正常承接 / 跨版本 / 禁新名额 / 12 路并发 / 授权转交），产出 CONTINUATION_REPORT.md
+python3 -m hedgebook.cli desk scenario --work-root /workspace/continuation_walkthrough \
+    --source-root /workspace/hedgebook_demo
+
+D=/workspace/archive_desk
+python3 -m hedgebook.cli desk init --root $D
+python3 -m hedgebook.cli desk lab add --id LAB-JIA --name 教研甲室 --root $D
+python3 -m hedgebook.cli desk lab add --id LAB-YI --name 研究乙室 --root $D
+python3 -m hedgebook.cli desk lab quota --id LAB-NO --deny --reason "仅禁领新名额" --root $D  # 精准开关
+# 一站式合法承接建账：登记两室 + 从 RCPT-0001 生成 DER + 1 份名额的课题台账
+python3 -m hedgebook.cli desk bootstrap --root $D --source-root /workspace/hedgebook_demo \
+    --receipt RCPT-0001 --project-id PAPER-2407 --quota 1 \
+    --labs LAB-JIA,LAB-YI --lab-names LAB-JIA=教研甲室,LAB-YI=研究乙室
+python3 -m hedgebook.cli desk derived list --root $D
+python3 -m hedgebook.cli desk derived replay DER-0001 --root $D --bundle /path/to/LAB-JIA-package
+python3 -m hedgebook.cli desk pack --root $D --source-root /workspace/hedgebook_demo \
+    --out /workspace/lab_packages/LAB-JIA --lab LAB-JIA
+python3 -m hedgebook.cli desk package verify --bundle /workspace/lab_packages/LAB-JIA
+# 两站具名用途留痕
+python3 -m hedgebook.cli desk usage add --root $D --derived DER-0001 --lab LAB-JIA \
+    --purpose continuation_input --mode consume --bundle /workspace/lab_packages/LAB-JIA
+python3 -m hedgebook.cli desk usage add --root $D --derived DER-0001 --lab LAB-YI \
+    --purpose settlement_verify --mode replay_readonly --bundle /workspace/lab_packages/LAB-YI
+# 并发安全签出（同项目两室只中一个；--key 幂等）-> 中签室续算落果
+python3 -m hedgebook.cli desk claim --root $D --project PAPER-2407 --lab LAB-JIA --key jia-1
+python3 -m hedgebook.cli desk continue --root $D --claim CLM-0001 \
+    --bundle /workspace/lab_packages/LAB-JIA --usage USE-0001
+# 落败同来源申请：为何待办 + 剩余份额；全链追踪；授权转交（方案 B）
+python3 -m hedgebook.cli desk app show APP-0002 --root $D
+python3 -m hedgebook.cli desk tracking --root $D --project PAPER-2407
+python3 -m hedgebook.cli desk transfer --root $D --claim CLM-0001 --from LAB-JIA --to LAB-YI \
+    --reason "确认室集中发包，授权转交"
+```
+
 ## 7. 代码结构
 
 | 文件 | 职责 |
@@ -160,8 +229,14 @@ python3 -m hedgebook.cli serve --root /workspace/hedgebook_demo --port 8765
 | `hedgebook/kernel.py` | asyncio 研究计算队列、闸门挂起/恢复排空、同步排空 |
 | `hedgebook/fixtures.py` | 四拍教案、整日带、两个反面日、席位簿与教案三情形 |
 | `hedgebook/demo.py` | 端到端剧本（含全部断言与 `DEMO_REPORT.md`） |
-| `hedgebook/cli.py` / `web.py` | 命令行 / 本地只读看板 |
+| `hedgebook/archive_desk.py` | **归档台**：派生记录生成与 ResearchInput 重放、归档包打包/清单、研究室范围与新名额开关、课题名额台账、线程+flock 并发签出、申请收件/待办查询、续算落果、授权转交、追踪总览 |
+| `hedgebook/desk_cli.py` | `desk` 两级命令组（lab/project/derived/pack/usage/claim/continue/app/transfer/tracking/scenario） |
+| `hedgebook/continuation_demo.py` | 两室续算五幕剧本（合法承接 / 跨版本 / 禁新名额 / 12 路并发 / 授权转交）与 `CONTINUATION_REPORT.md` |
+| `hedgebook/cli.py` / `web.py` | 命令行 / 本地只读看板（`audit` 已改用可移植引用解析） |
 | `tests/test_hedgebook.py` | 18 项测试（黄金数字、接头排除、末条规则、拒补价、优化器边界、不可变回单、完整 demo、Web API） |
+| `tests/test_archive_desk.py` | 14 项归档台测试（迁移断链强用例、派生重放指纹、线程/跨进程并发唯一签出、落败/幂等查询、跨版本、禁名额、转交、CLI、五幕剧本回归） |
+| `known_issues/transfer.py` | D3_PORTABLE_TABLE 随包迁移复现脚本（复制 demo 到临时包后 audit RCPT-0001） |
+| `run_demo.sh` / `run_continuation.sh` | 原系统一键复现 / 两室续算任务一键复现 |
 
 ## 8. 设计边界
 
@@ -170,3 +245,86 @@ python3 -m hedgebook.cli serve --root /workspace/hedgebook_demo --port 8765
 - 回单与已发布对照表不可变；更正通过**新修订号新版本**表达，溯源链永远指向成交当时引用。
 - 异步体现在：行情按条异步接入事件流、研究现算为 asyncio 作业队列、看板 5 秒轮询；
   核心数学与成交规划是确定性纯函数，便于核对与测试。
+
+---
+
+## 9. 归档台：同一张纸面回单跟着两份归档包，两间室能接着算几次？
+
+题面后半段在原套保簿之上新增「归档台 + 两室续算」治理层，实现于
+`hedgebook/archive_desk.py`、`hedgebook/desk_cli.py`、`hedgebook/continuation_demo.py`，
+由 `tests/test_archive_desk.py`（14 项）与 `run_continuation.sh` 锁定。
+
+### 9.1 直接答案
+
+**额度承载的续算，两间独立研究室合计只能签出 1 次。** 同一张纸面回单 RCPT-0001 被教研处
+完整复制进两份同版档包（甲/乙室各一，包内 `LESSON-4BEAT R1` 表 sha 与原库三者一致），
+两份现有表都能重放出同一 ResearchInput（内容指纹相同 `8640d03a…`，C=5/S=6）并核得同一
+黄金结算（实卖 5、3@22.00+2@21.50、额 109.00）。但归档窗口对该来源课题只登记
+**1 份已领续算名额**：`sign_out` 在「进程内 RLock + 跨进程 flock + 台账原子读改写」的
+临界区内裁定，并发 12 路重复领（线程实测；另有 8 进程 flock 测试）恰好 **1 个 GRANTED、
+其余 PENDING**，`quota_signed_out` 只 +1、剩余份额归 0。两室的**只读**重放/核结算/审计
+回查不占名额、不限次数且逐条留痕。
+
+### 9.2 合法迁移断链先修（worktree 留旧版）
+
+- 起始快照 `7a8bf39` 已拉为独立 worktree：`/workspace/legacy-worktree/`（旧代码 + 旧 demo，
+  全程不改），主工作区 `/workspace` 在其上开发。
+- 旧回单只记绝对路径，档包挪走后 audit 会指回原机路径（`known_issues/transfer.py` 在同机
+  因原库还在而「假通过」）。真迁移复现（建源库→复制→删源）显示旧 audit 打不开包内表。
+  修复见第 5 节「迁移可移植性」：新回单加 `table_relpath`，audit/重放用
+  `Store.resolve_research_artifact` 在包内重定位并做 sha 裁定；旧格式回单同样通过。
+
+### 9.3 派生记录：从原桌面表实际重放下游能辨认的研究输入
+
+`desk derived make --receipt RCPT-0001` 只为**已有回单真实使用过**的 `(day, rev)` 生成
+`DER-xxxx`：记录使用证据（同时段全部回单 id/席位/成交）、原桌面表坐标与 sha、版本谱系。
+`desk derived replay DER --bundle <室包>` 真正读取包内 `desktop/.../table.json`（或
+`research/tables/...`），sha 不符即拒，规范化为
+`hedgebook.research_input/v1`（带 `consumer=hedgebook.continuation/v1` 与内容指纹）。
+续算时还会用包内 `research/bands/` 价带现算交叉核对 C/S/逐项乘积，保证「用包里的原样本」。
+
+### 9.4 名额、范围、保留义务与一次续算
+
+课题台账 `projects/PAPER-*.json` 持有：已领名额 `quota_total`、已签出 `quota_signed_out`、
+研究室范围 `allowed_labs`、各室 `allowed_new_quota` 开关、结果保留义务（不可变、谱系可回查、
+保留 365 天）。签出规则顺序：研究室范围 → 全局范围 → 新名额开关 → 余额；幂等键重复提交
+返回原签出。中签室 `desk continue` 在本室包内以教案原始席位（净卖 0/E=6/六手档）跑同一套
+确定性引擎，落一张新的不可变回单（复制包内编号 RCPT-0006，复现五手 109），归档台落
+`CTN-0001`（写一次）并把签出单回写 COMPLETED、具名用途转 CONSUMED，额度在签出时同步耗减。
+
+### 9.5 另一个同来源申请：为何待办、还剩多少
+
+落败申请落 `APP-xxxx = PENDING`，带 `blocked_reason=QUOTA_ALREADY_SIGNED_OUT`、
+`blocked_by_claim=CLM-0001`、`blocked_by_lab` 与可读说明；
+`desk app show APP-0002` 与 `application_detail` 返回待办原因、阻塞签出（含其结果 CTN）
+和 `剩余 0/1`。若申请因范围/开关被拒则为 `REJECTED`（`LAB_OUT_OF_SCOPE` /
+`LAB_NEW_QUOTA_NOT_GRANTED`），不耗额。
+
+### 9.6 题面要求的三个分支（剧本幕次，均有断言）
+
+1. **合法承接正常例（幕 1，自行完成的方案 A）**：先为两室分登记具名派生用途
+   （甲 `continuation_input/consume`=USE-0001，乙 `settlement_verify/replay_readonly`=USE-0002）
+   并记录两站使用方式；甲凭真实使用记录通过 `succession` 判定后签出、续算、落果；
+   乙查询待办与零份额。
+2. **来源表跨版本（幕 2）**：R1 派生钉住后请求 R2（`--rev 2`）在续算入口抛
+   `CrossVersionSource`（`CROSS_VERSION_SOURCE_TABLE`），不产生结果；显式
+   `--allow-cross` 仅留版本桥供核对；合规出路是为已有 RCPT-0002/0003 使用证据的 R2
+   另立 `DER-0002` 与新来源窗口，续算复现订正版「目标 9、六手簿卖 6、净卖 6、差 3」。
+3. **仅使研究室不能拿新名额（幕 3）**：`LAB-NO` 被 `desk lab quota --deny` 单独关闭
+   新名额后，重放/核结算/用途登记照常，签新名额被精准拒绝且余额不动；范围外室另得
+   `LAB_OUT_OF_SCOPE`；对照室正常中签五手。
+
+### 9.7 并发收件安排与代价（终局两室同时收件）
+
+- **收件安排**：每次领取先写 `applications/APP-xxxx.json` 拿收件号；临界区串行裁定；
+  唯一 GRANTED 转 `claims/CLM-xxxx` 续算工单，其余转 PENDING 待办票并回指中签单；
+  同键重试幂等；包清单 `PACKAGE_MANIFEST.json` 带指定研究室，续算时核对包归属，
+  转交后原室包不得执行。
+- **代价**：落败室本次拿不到续算结果、份额为 0；要继续只有两条合法路径——
+  等待释放（本实现支持签出/释放语义的扩展位）、办理 `desk transfer` 授权转交
+  （幕 5/方案 B：确认室集中发包中签后把未执行 CLM 的 `TRF-0001` 转给乙室，
+  乙用本室包落 CTN，甲包因归属不符被拒），或由归档台追加新名额。
+  中签室则承担结果不可变与谱系保留义务。
+- **追踪**：`desk tracking` 输出 `纸面 RCPT → DER → USE/APP → CLM → CTN → 包内 RCPT`
+  全链；`/workspace/CONTINUATION_REPORT.md` 与
+  `/workspace/continuation_walkthrough/CONTINUATION_REPORT.md` 含 42 项检查明细。

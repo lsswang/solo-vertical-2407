@@ -1,0 +1,16 @@
+{
+  "schema": "hedgebook.continuation_application/v1",
+  "project_id": "P-DENY",
+  "lab_id": "LAB-EXT",
+  "idempotency_key": "act3-ext-claim",
+  "status": "REJECTED",
+  "blocked_reason": "LAB_OUT_OF_SCOPE",
+  "blocked_by_claim": null,
+  "claim_id": null,
+  "received_at": "2026-12-06T13:59:21+00:00",
+  "resolved_at": "2026-12-06T13:59:21+00:00",
+  "note": "",
+  "intake_arrangement": "每张申请先取得 APP 收件号；签出临界区裁定后转 GRANTED 工单或 PENDING 待办",
+  "application_id": "APP-0002",
+  "rejection_explanation": "研究室 LAB-EXT 不在课题 P-DENY 的研究室范围 ['LAB-OK', 'LAB-NO'] 内"
+}

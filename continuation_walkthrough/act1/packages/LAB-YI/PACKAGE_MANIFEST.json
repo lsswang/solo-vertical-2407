@@ -1,0 +1,262 @@
+{
+  "schema": "hedgebook.package_manifest/v1",
+  "package_id": "PKG-ACT1-YI",
+  "created_at": "2026-12-06T13:59:20+00:00",
+  "origin_source_root": "/workspace/hedgebook_demo",
+  "intended_lab": "LAB-YI",
+  "portable": true,
+  "migration_note": "本包是完整纸面对冲练习的独立归档副本：回单内绝对路径仅为签发轨迹；在任何新位置用 `python -m hedgebook.cli audit <RCPT> --root <本包目录>` 都会按包内 desktop/research 标准坐标重定位同版 table.json 并校验 sha256。",
+  "same_version_tables": [
+    {
+      "day_id": "FULL-OVERLAP-REV",
+      "revision": 1,
+      "table_relpath": "desktop/FULL-OVERLAP-REV/rev-0001/table.json",
+      "sha256": "068dce5f75efbba910b03ef8a6aa06fd40017f5bdb0e99721bb291c3c40a3034"
+    },
+    {
+      "day_id": "FULL-OVERLAP-REV",
+      "revision": 2,
+      "table_relpath": "desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+      "sha256": "a13bf32a0e9e2abc78c5a18199f6afda8e158d00a6181aca51462fd381d1d793"
+    },
+    {
+      "day_id": "LESSON-4BEAT",
+      "revision": 1,
+      "table_relpath": "desktop/LESSON-4BEAT/rev-0001/table.json",
+      "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588"
+    },
+    {
+      "day_id": "LESSON-4BEAT",
+      "revision": 2,
+      "table_relpath": "desktop/LESSON-4BEAT/rev-0002/table.json",
+      "sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4"
+    }
+  ],
+  "files": [
+    {
+      "relpath": "receipts/RCPT-0001.json",
+      "sha256": "76de82a7d87c39ec808047d40e73db3966238d8d0afda19055dcdc66072539bb",
+      "size": 3513
+    },
+    {
+      "relpath": "receipts/RCPT-0002.json",
+      "sha256": "f78a6e1634813fe63aa9df7b87a469e8f94fda10472d1b2d011609ed4151cd26",
+      "size": 2650
+    },
+    {
+      "relpath": "receipts/RCPT-0003.json",
+      "sha256": "eb58a2d8ba34a59d4f90e29ba438161f1ebf1e9d90ed8a1a44094ce59b7733c4",
+      "size": 2345
+    },
+    {
+      "relpath": "receipts/RCPT-0004.json",
+      "sha256": "ac4bd31c189e34ce7cf1ad41b409505b539e42ec9d4fbbbfa9df81212e9f2345",
+      "size": 6485
+    },
+    {
+      "relpath": "receipts/RCPT-0005.json",
+      "sha256": "f9ea51bf015f637d86b7d6798bc1f5e4b1c58a1d373416d979bb9e7c3480b074",
+      "size": 4596
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/LATEST.txt",
+      "sha256": "526695462dc2e1bfced86bd796f789c077c7fd1fb78009cc8b18f036d557cade",
+      "size": 101
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0001/squares.csv",
+      "sha256": "bcadf719c9eff039131a300ecbb3c99de90aea5ae76fce4d11eaf39605816039",
+      "size": 266
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0001/table.json",
+      "sha256": "068dce5f75efbba910b03ef8a6aa06fd40017f5bdb0e99721bb291c3c40a3034",
+      "size": 8132
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0001/table.md",
+      "sha256": "6a6b66742e7df08bb05a2d8e1ccc4be3355a263ed09f2b78976f91a200706536",
+      "size": 1914
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0001/terms.csv",
+      "sha256": "3a3df256185c261376b1998a06cf63f9a09b91a48f9490f10e20786d7922c791",
+      "size": 642
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0002/squares.csv",
+      "sha256": "ff92c6b97d71c09bf6f35e1a8550cb8d99b5ba775118230abda19015846d0469",
+      "size": 267
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0002/table.json",
+      "sha256": "a13bf32a0e9e2abc78c5a18199f6afda8e158d00a6181aca51462fd381d1d793",
+      "size": 8189
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0002/table.md",
+      "sha256": "49e77bc468d09561dc05bbce31b6251a5a67fd373eba1ea743e6fbd94a84be2f",
+      "size": 1915
+    },
+    {
+      "relpath": "desktop/FULL-OVERLAP-REV/rev-0002/terms.csv",
+      "sha256": "7b02b8859d039c1047f3d99376bc6dcbd48ba78c29f85e3530f5979d8fda85e2",
+      "size": 644
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/LATEST.txt",
+      "sha256": "636bae3d2e6a9b3197b2248772c302c190084b74f60d3b694f6b4a0c63a26d12",
+      "size": 97
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0001/squares.csv",
+      "sha256": "e29a8cca90648ee2c2e3d5b83dbac33b00943edb027461cfea2c6f63badc0b17",
+      "size": 169
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0001/table.json",
+      "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+      "size": 5233
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0001/table.md",
+      "sha256": "03c307e41a76be58f0e0388096e71d6c888fb98a70d193807854dfd25dfef130",
+      "size": 1372
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0001/terms.csv",
+      "sha256": "61b41c5a70dc5b96dcdad4664cf6dbb6a81a579e27a37aeaa1d647ab1db2d47a",
+      "size": 438
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0002/squares.csv",
+      "sha256": "8b07403a16fdd4422bf1eb6f4bba403055a54f9d53a99e546e66da461ecf7455",
+      "size": 169
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0002/table.json",
+      "sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4",
+      "size": 5303
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0002/table.md",
+      "sha256": "09df7ed65eec2baa5550aa8f54b82d860bc4fae99a7e270ef1d6934a7dfed838",
+      "size": 1371
+    },
+    {
+      "relpath": "desktop/LESSON-4BEAT/rev-0002/terms.csv",
+      "sha256": "cf67b8f3f35980a90d3570012de406f1233085d45f36266205d87f73ae3a642d",
+      "size": 437
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0001/squares.csv",
+      "sha256": "bcadf719c9eff039131a300ecbb3c99de90aea5ae76fce4d11eaf39605816039",
+      "size": 266
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0001/table.json",
+      "sha256": "068dce5f75efbba910b03ef8a6aa06fd40017f5bdb0e99721bb291c3c40a3034",
+      "size": 8132
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0001/table.md",
+      "sha256": "6a6b66742e7df08bb05a2d8e1ccc4be3355a263ed09f2b78976f91a200706536",
+      "size": 1914
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0001/terms.csv",
+      "sha256": "3a3df256185c261376b1998a06cf63f9a09b91a48f9490f10e20786d7922c791",
+      "size": 642
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0002/squares.csv",
+      "sha256": "ff92c6b97d71c09bf6f35e1a8550cb8d99b5ba775118230abda19015846d0469",
+      "size": 267
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0002/table.json",
+      "sha256": "a13bf32a0e9e2abc78c5a18199f6afda8e158d00a6181aca51462fd381d1d793",
+      "size": 8189
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0002/table.md",
+      "sha256": "49e77bc468d09561dc05bbce31b6251a5a67fd373eba1ea743e6fbd94a84be2f",
+      "size": 1915
+    },
+    {
+      "relpath": "research/tables/FULL-OVERLAP-REV/rev-0002/terms.csv",
+      "sha256": "7b02b8859d039c1047f3d99376bc6dcbd48ba78c29f85e3530f5979d8fda85e2",
+      "size": 644
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0001/squares.csv",
+      "sha256": "e29a8cca90648ee2c2e3d5b83dbac33b00943edb027461cfea2c6f63badc0b17",
+      "size": 169
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0001/table.json",
+      "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588",
+      "size": 5233
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0001/table.md",
+      "sha256": "03c307e41a76be58f0e0388096e71d6c888fb98a70d193807854dfd25dfef130",
+      "size": 1372
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0001/terms.csv",
+      "sha256": "61b41c5a70dc5b96dcdad4664cf6dbb6a81a579e27a37aeaa1d647ab1db2d47a",
+      "size": 438
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0002/squares.csv",
+      "sha256": "8b07403a16fdd4422bf1eb6f4bba403055a54f9d53a99e546e66da461ecf7455",
+      "size": 169
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0002/table.json",
+      "sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4",
+      "size": 5303
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0002/table.md",
+      "sha256": "09df7ed65eec2baa5550aa8f54b82d860bc4fae99a7e270ef1d6934a7dfed838",
+      "size": 1371
+    },
+    {
+      "relpath": "research/tables/LESSON-4BEAT/rev-0002/terms.csv",
+      "sha256": "cf67b8f3f35980a90d3570012de406f1233085d45f36266205d87f73ae3a642d",
+      "size": 437
+    },
+    {
+      "relpath": "research/bands/BAD-GAP__rev-0001.json",
+      "sha256": "5edbd8e1800268dab00c0169275acf889ac432c77258ccbe58f38974cd2b23aa",
+      "size": 1610
+    },
+    {
+      "relpath": "research/bands/BAD-NO-CLOSE__rev-0001.json",
+      "sha256": "7874155b5c1c16d86f3ac1e61524e8d775b7d2f5adde6b2ea77e39d852ebf542",
+      "size": 1239
+    },
+    {
+      "relpath": "research/bands/FULL-OVERLAP-REV__rev-0001.json",
+      "sha256": "715b4a81d6fabfe0a24f3d9d81c3126e232ae7f53c24defb6a3b9eddb6059f36",
+      "size": 2653
+    },
+    {
+      "relpath": "research/bands/FULL-OVERLAP-REV__rev-0002.json",
+      "sha256": "2b4b103da9414dc9f9aeed188c4652f90e481538ca5548a8687980747e8ee345",
+      "size": 2708
+    },
+    {
+      "relpath": "research/bands/LESSON-4BEAT__rev-0001.json",
+      "sha256": "a555053945a2af292e728fef9020676961e9b33c1fc9d59def1591f74a78d1ac",
+      "size": 1661
+    },
+    {
+      "relpath": "research/bands/LESSON-4BEAT__rev-0002.json",
+      "sha256": "3732cc94f7b0dd21d32fa369d9d56bed1a64119d26912ce7ed64880d6e39b587",
+      "size": 1732
+    }
+  ]
+}

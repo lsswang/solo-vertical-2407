@@ -4,7 +4,7 @@
   "day_name": "整日带·重叠端点·日后更正（0..8 拍，X 偶数拍，Y 不规则拍）",
   "revision": 1,
   "revision_label": "R1",
-  "published_at": "2026-12-02T07:58:26+00:00",
+  "published_at": "2026-12-06T13:52:01+00:00",
   "handover": "archived_segment_table",
   "time_unit": "beat",
   "interval_convention": "(t_prev, t_cur]",

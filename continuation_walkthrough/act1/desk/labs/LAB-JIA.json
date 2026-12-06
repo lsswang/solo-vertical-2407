@@ -1,0 +1,18 @@
+{
+  "schema": "hedgebook.lab/v1",
+  "lab_id": "LAB-JIA",
+  "name": "教研甲室（经确认合法承接研究室）",
+  "allowed_new_quota": true,
+  "scope_projects": null,
+  "created_at": "2026-12-06T13:59:20+00:00",
+  "updated_at": "2026-12-06T13:59:20+00:00",
+  "history": [
+    {
+      "at": "2026-12-06T13:59:20+00:00",
+      "action": "registered",
+      "allowed_new_quota": true,
+      "note": ""
+    }
+  ],
+  "note": ""
+}

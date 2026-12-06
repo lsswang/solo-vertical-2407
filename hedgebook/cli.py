@@ -27,6 +27,7 @@ from .domain import dumps, sha256_file
 from .hedge import complete_pending_order, issue_from_table
 from .kernel import process_waiting_jobs_sync
 from .research import table_from_band
+from .desk_cli import register_desk_commands
 
 
 DEFAULT_ROOT = "/workspace/hedgebook_data"
@@ -341,23 +342,29 @@ def cmd_audit(args: argparse.Namespace) -> int:
     r = st.load_receipt(args.receipt_id)
     print(_format_receipt_human(r, st))
     rr = r["research_ref"]
-    tpath = rr["table_path"]
-    if not os.path.exists(tpath):
-        # live 凭据可能是 calc 包装文件
-        print(f"\n[audit] 引用路径不存在或为计算包装: {tpath}")
-    else:
-        obj = load_json(tpath)
-        table = obj.get("table", obj)
-        print("\n=== 引用对照表逐项溯源 ===")
-        print(f"{table['day_id']} {table['revision_label']}  C={table['co_movement']}  S={table['y_ss']}")
-        for t in table["overlap_terms"]:
-            print(f"  {t['term_id']}: {t['x_segment_id']} {t['x_interval']} × "
-                  f"{t['y_segment_id']} {t['y_interval']} 重叠{t['overlap_interval']} "
-                  f"ΔX={t['x_signed_delta']} ΔY={t['y_signed_delta']} 积={t['product']}")
-        for q in table["y_square_items"]:
-            print(f"  {q['square_id']}: {q['y_segment_id']} {q['interval']} ΔY={q['y_signed_delta']} 平方={q['square']}")
-        print(f"\nsha256 校验: {sha256_file(tpath)}")
-        print(f"回单引用 sha: {rr.get('table_sha256')}")
+    try:
+        tpath, how, sha_ok = st.resolve_research_artifact(rr)
+    except FileNotFoundError as exc:
+        print(f"\n[audit] {exc}")
+        return 0
+    location = "记录的绝对路径" if how == "recorded" else "归档包内重定位（合法迁移）"
+    print(f"\n[audit] 引用产物定位: {tpath}")
+    print(f"[audit] 定位方式={location}；sha256 与回单引用{'一致' if sha_ok else '未能比对/不一致'}")
+    obj = load_json(tpath)
+    table = obj.get("table", obj)  # live 凭据可能是 calc 包装文件
+    print("\n=== 引用对照表逐项溯源 ===")
+    print(f"{table['day_id']} {table['revision_label']}  C={table['co_movement']}  S={table['y_ss']}")
+    for t in table["overlap_terms"]:
+        print(f"  {t['term_id']}: {t['x_segment_id']} {t['x_interval']} × "
+              f"{t['y_segment_id']} {t['y_interval']} 重叠{t['overlap_interval']} "
+              f"ΔX={t['x_signed_delta']} ΔY={t['y_signed_delta']} 积={t['product']}")
+    for q in table["y_square_items"]:
+        print(f"  {q['square_id']}: {q['y_segment_id']} {q['interval']} ΔY={q['y_signed_delta']} 平方={q['square']}")
+    actual_sha = sha256_file(tpath)
+    print(f"\nsha256 校验: {actual_sha}")
+    print(f"回单引用 sha: {rr.get('table_sha256')}")
+    if rr.get("table_sha256") and actual_sha != rr["table_sha256"]:
+        print("[audit] ⚠️ 实际文件 sha 与回单引用不符：包内表可能不是成交当时的同一版本，禁止据此续算。")
     return 0
 
 
@@ -462,6 +469,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--port", type=int, default=8765)
     sp.add_argument("--root", default=DEFAULT_ROOT)
     sp.set_defaults(func=cmd_serve)
+
+    # 归档台：派生记录 / 两室续算额度 / 并发签出 / 授权转交 / 续算剧本
+    register_desk_commands(sub)
 
     return p
 

@@ -1,0 +1,24 @@
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 1, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 2, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 3, "kind": "lab_registered", "lab_id": "LAB-JIA", "name": "教研甲室", "allowed_new_quota": true}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 4, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 5, "kind": "lab_registered", "lab_id": "LAB-YI", "name": "研究乙室", "allowed_new_quota": true}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 6, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 7, "kind": "derived_record_created", "derived_id": "DER-0001", "day_id": "LESSON-4BEAT", "revision": 1, "origin_receipt": "RCPT-0001", "source_root": "/workspace/hedgebook_demo", "sha256": "9c659264532cdd158280c00e122e4ea9fe7b9101ea6de5699532af79cdfa1588", "usage_receipts": ["RCPT-0001"]}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 8, "kind": "project_registered", "project_id": "PAPER-2407", "quota_total": 1, "allowed_labs": ["LAB-JIA", "LAB-YI"], "derived_id": "DER-0001"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 9, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 10, "kind": "package_packed", "package_id": "PKG-20261206140056-4b63e1b5", "out": "/workspace/lab_packages/LAB-JIA", "intended_lab": "LAB-JIA", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 11, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 12, "kind": "package_packed", "package_id": "PKG-20261206140056-7453606b", "out": "/workspace/lab_packages/LAB-YI", "intended_lab": "LAB-YI", "key_files": 45, "same_versions": 4}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 13, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 14, "kind": "derived_usage_recorded", "usage_id": "USE-0001", "derived_id": "DER-0001", "lab_id": "LAB-JIA", "purpose": "continuation_input", "mode": "consume", "claim_id": null}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 15, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 16, "kind": "derived_usage_recorded", "usage_id": "USE-0002", "derived_id": "DER-0001", "lab_id": "LAB-YI", "purpose": "settlement_verify", "mode": "replay_readonly", "claim_id": null}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 17, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 18, "kind": "continuation_right_signed_out", "claim_id": "CLM-0001", "project_id": "PAPER-2407", "lab_id": "LAB-JIA", "application_id": "APP-0001", "remaining_after": 0}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 19, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 20, "kind": "continuation_completed", "result_id": "CTN-0001", "claim_id": "CLM-0001", "project_id": "PAPER-2407", "lab_id": "LAB-JIA", "bundle_receipt": "RCPT-0006", "filled_lots": 5, "remaining": 0}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 21, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 22, "kind": "continuation_application_pending", "application_id": "APP-0002", "project_id": "PAPER-2407", "lab_id": "LAB-YI", "blocked_by": "CLM-0001"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 23, "kind": "desk_initialized", "root": "/workspace/archive_desk"}
+{"ts": "2026-12-06T14:00:56+00:00", "seq": 24, "kind": "desk_initialized", "root": "/workspace/archive_desk"}

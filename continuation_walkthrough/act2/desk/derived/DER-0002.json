@@ -1,0 +1,67 @@
+{
+  "schema": "hedgebook.derived_record/v1",
+  "created_at": "2026-12-06T13:59:21+00:00",
+  "project_id": "P-XV-R2",
+  "subject": {
+    "kind": "used_hedge_period_version",
+    "day_id": "LESSON-4BEAT",
+    "revision": 2,
+    "revision_label": "R2",
+    "period": "LESSON-4BEAT R2",
+    "usage_receipt_ids": [
+      "RCPT-0002",
+      "RCPT-0003"
+    ],
+    "usage_evidence": [
+      {
+        "receipt_id": "RCPT-0002",
+        "order_id": "ORD-0002",
+        "seat_id": "lesson",
+        "status": "FILLED",
+        "side": "SELL",
+        "filled_lots": 1,
+        "table_sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4"
+      },
+      {
+        "receipt_id": "RCPT-0003",
+        "order_id": "ORD-0003",
+        "seat_id": "lesson",
+        "status": "NO_FILL",
+        "side": "NONE",
+        "filled_lots": 0,
+        "table_sha256": "11b49cf82d576a925f9fa8ace0db2803fed5edd1e4e4c12166131421691ea7b7"
+      }
+    ]
+  },
+  "source_table": {
+    "source_root": "/workspace/hedgebook_demo",
+    "origin_receipt_id": "RCPT-0002",
+    "table_path": "/workspace/hedgebook_demo/desktop/LESSON-4BEAT/rev-0002/table.json",
+    "table_relpath": "desktop/LESSON-4BEAT/rev-0002/table.json",
+    "resolve_how": "recorded",
+    "sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4",
+    "receipt_ref_sha256": "8e30d2c936ef9e6f76aeaaddec7753d102f2a229dc10101d25fc29fa66e8abb4",
+    "sha_matches_origin_receipt": true,
+    "co_movement": 3,
+    "y_ss": 2,
+    "term_count": 4
+  },
+  "replay": {
+    "entrypoint": "hedgebook.archive_desk.ArchiveDesk.replay_derived",
+    "input_schema": "hedgebook.research_input/v1",
+    "method": "读取随包/原库中的原桌面 table.json（或 calc 包装内表）-> sha256 裁定为同一版本 -> 规范化为 ResearchInput；重放只搬运表内确定性口径，不插值、不补价、不臆造样本"
+  },
+  "version_lineage": {
+    "day_id": "LESSON-4BEAT",
+    "revisions_derived": [
+      1,
+      2
+    ],
+    "same_day_derived_ids": [
+      "DER-0001"
+    ]
+  },
+  "status": "READY",
+  "note": "归档台为【已使用对冲时段+版本】生成的可回查派生记录",
+  "derived_id": "DER-0002"
+}

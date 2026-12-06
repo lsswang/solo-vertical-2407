@@ -1,0 +1,8 @@
+{"order_id": "ORD-0001", "seat": "lesson", "status": "ISSUED", "ts": "2026-12-06T13:52:00+00:00"}
+{"order_id": "ORD-0002", "seat": "lesson", "status": "ISSUED", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0003", "seat": "lesson", "status": "WAITING_CALC", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0003", "seat": "lesson", "status": "ISSUED", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0003", "seat": "lesson", "status": "ISSUED", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0004", "seat": "fullday", "status": "ISSUED", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0005", "seat": "fullday", "status": "ISSUED", "ts": "2026-12-06T13:52:01+00:00"}
+{"order_id": "ORD-0006", "seat": "continuation", "status": "ISSUED", "ts": "2026-12-06T13:59:20+00:00"}

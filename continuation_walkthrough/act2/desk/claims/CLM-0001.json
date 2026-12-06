@@ -1,0 +1,23 @@
+{
+  "schema": "hedgebook.continuation_claim/v1",
+  "claim_id": "CLM-0001",
+  "project_id": "P-XV-R1",
+  "lab_id": "LAB-X",
+  "application_id": "APP-0001",
+  "idempotency_key": "act2-r1-claim",
+  "status": "GRANTED",
+  "quota_units": 1,
+  "signed_out_at": "2026-12-06T13:59:21+00:00",
+  "completed_at": null,
+  "result_id": null,
+  "transfer_id": null,
+  "last_error": null,
+  "history": [
+    {
+      "at": "2026-12-06T13:59:21+00:00",
+      "action": "signed_out",
+      "lab_id": "LAB-X",
+      "note": "归档台原子签出唯一续算权"
+    }
+  ]
+}
