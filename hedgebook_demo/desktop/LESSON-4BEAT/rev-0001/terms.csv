@@ -1,0 +1,5 @@
+term_id,x_segment_id,y_segment_id,x_interval,y_interval,overlap_interval,overlap_length,x_signed_delta,y_signed_delta,product
+T-001,LESSON-4BEAT:r1:X:S0,LESSON-4BEAT:r1:Y:S0,(0, 2],(0, 1],(0, 1],1,2,1,2
+T-002,LESSON-4BEAT:r1:X:S0,LESSON-4BEAT:r1:Y:S1,(0, 2],(1, 3],(1, 2],1,2,2,4
+T-003,LESSON-4BEAT:r1:X:S1,LESSON-4BEAT:r1:Y:S1,(2, 4],(1, 3],(2, 3],1,-1,2,-2
+T-004,LESSON-4BEAT:r1:X:S1,LESSON-4BEAT:r1:Y:S2,(2, 4],(3, 4],(3, 4],1,-1,-1,1
